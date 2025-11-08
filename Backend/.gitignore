@@ -1,0 +1,46 @@
+node_modules
+dist
+.env
+.env.local
+# Dependencies
+node_modules/
+package-lock.json
+yarn.lock
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Build
+dist/
+build/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Testing
+coverage/
+
+# Misc
+.cache/
+temp/
+tmp/
+*.log
+uploads/
+temp/
+coverage/
+.vscode/
+.idea/

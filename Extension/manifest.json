@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "Synapse Capture",
+  "version": "0.1.0",
+  "description": "Capture any idea, highlight, or image directly to your Synapse brain",
+  "permissions": [
+    "alarms",
+    "contextMenus",
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs",
+    "notifications"
+  ],
+  "host_permissions": [
+    "<all_urls>",
+    "http://localhost:3000/*"
+  ],
+  "background": {
+    "service_worker": "dist/background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "dist/popup.html",
+    "default_icon": {
+      "16": "assets/icon16.svg",
+      "32": "assets/icon32.svg",
+      "48": "assets/icon48.svg",
+      "128": "assets/icon128.svg"
+    }
+  },
+  "icons": {
+    "16": "assets/icon16.svg",
+    "32": "assets/icon32.svg",
+    "48": "assets/icon48.svg",
+    "128": "assets/icon128.svg"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["dist/content.js"],
+      "css": ["dist/content.css"]
+    }
+  ],
+  "commands": {
+    "quick-capture": {
+      "suggested_key": {
+        "default": "Alt+S",
+        "mac": "Command+Shift+S"
+      },
+      "description": "Quick capture selected text or current page"
+    }
+  }
+}

@@ -1,0 +1,451 @@
+{
+  "info": {
+    "name": "Synapse Backend API",
+    "description": "Complete API collection for testing Synapse backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4000",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('token', response.token);",
+                  "    console.log('Token saved:', response.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('token', response.token);",
+                  "    console.log('Token saved:', response.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Get Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "me"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ingest",
+      "item": [
+        {
+          "name": "Ingest YouTube Video",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"video\",\n  \"text\": \"How to Build a Chrome Extension in 2025\",\n  \"url\": \"https://www.youtube.com/watch?v=abc123\",\n  \"sourceApp\": \"Postman\",\n  \"context\": {\n    \"pageTitle\": \"How to Build a Chrome Extension in 2025 - YouTube\",\n    \"description\": \"Learn to build powerful Chrome extensions with Manifest V3\",\n    \"domain\": \"youtube.com\",\n    \"siteType\": \"streaming\",\n    \"favicon\": \"https://www.youtube.com/favicon.ico\",\n    \"headings\": [\n      \"How to Build a Chrome Extension in 2025\",\n      \"What you'll learn\",\n      \"Prerequisites\"\n    ],\n    \"mainContent\": \"In this comprehensive tutorial, we'll cover everything you need to know about building modern Chrome extensions using Manifest V3. You'll learn about content scripts, background workers, popup pages, and more.\",\n    \"keywords\": [\"chrome extension\", \"tutorial\", \"javascript\", \"manifest v3\"],\n    \"mainImage\": \"https://i.ytimg.com/vi/abc123/maxresdefault.jpg\",\n    \"userContext\": \"Great tutorial for learning Chrome extension development. Must watch for my project.\",\n    \"videoTitle\": \"How to Build a Chrome Extension in 2025\",\n    \"channelName\": \"Code Academy\",\n    \"videoThumbnail\": \"https://i.ytimg.com/vi/abc123/maxresdefault.jpg\",\n    \"duration\": \"PT15M30S\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/ingest",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "ingest"]
+            }
+          }
+        },
+        {
+          "name": "Ingest Amazon Product",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"product\",\n  \"text\": \"Wireless Bluetooth Headphones - Premium Sound\",\n  \"url\": \"https://www.amazon.com/dp/B08XYZ123\",\n  \"sourceApp\": \"Postman\",\n  \"context\": {\n    \"pageTitle\": \"Wireless Bluetooth Headphones - Premium Sound | Amazon\",\n    \"description\": \"High-quality wireless headphones with active noise cancellation\",\n    \"domain\": \"amazon.com\",\n    \"siteType\": \"ecommerce\",\n    \"headings\": [\n      \"Wireless Bluetooth Headphones\",\n      \"Product Description\",\n      \"Technical Specifications\"\n    ],\n    \"mainContent\": \"Premium wireless headphones featuring active noise cancellation, 30-hour battery life, and studio-quality sound. Perfect for work, travel, and everyday listening.\",\n    \"keywords\": [\"headphones\", \"bluetooth\", \"wireless\", \"noise cancellation\"],\n    \"mainImage\": \"https://m.media-amazon.com/images/I/product.jpg\",\n    \"userContext\": \"Need to compare with other headphones for work. Price seems reasonable.\",\n    \"productName\": \"Wireless Bluetooth Headphones - Premium Sound\",\n    \"price\": \"$129.99\",\n    \"brand\": \"AudioTech\",\n    \"productImage\": \"https://m.media-amazon.com/images/I/product.jpg\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/ingest",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "ingest"]
+            }
+          }
+        },
+        {
+          "name": "Ingest Medium Article",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"article\",\n  \"text\": \"The Future of AI in Web Development\",\n  \"url\": \"https://medium.com/@author/future-of-ai-123\",\n  \"sourceApp\": \"Postman\",\n  \"context\": {\n    \"pageTitle\": \"The Future of AI in Web Development | by John Doe | Medium\",\n    \"description\": \"Exploring how AI is transforming the way we build websites\",\n    \"domain\": \"medium.com\",\n    \"siteType\": \"article\",\n    \"headings\": [\n      \"The Future of AI in Web Development\",\n      \"Current State of AI Tools\",\n      \"What's Coming Next\"\n    ],\n    \"mainContent\": \"Artificial intelligence is rapidly changing the landscape of web development. From code generation to automated testing, AI tools are becoming indispensable for modern developers. This article explores the current state and future potential of AI in web development.\",\n    \"keywords\": [\"AI\", \"web development\", \"future\", \"technology\", \"automation\"],\n    \"mainImage\": \"https://miro.medium.com/v2/article-image.jpg\",\n    \"userContext\": \"Research for my AI development project. Important insights on future trends.\",\n    \"articleAuthor\": \"John Doe\",\n    \"articlePublishDate\": \"2025-11-08T10:30:00Z\",\n    \"publisher\": \"Medium\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/ingest",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "ingest"]
+            }
+          }
+        },
+        {
+          "name": "Ingest Text Note",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"note\",\n  \"text\": \"Machine learning models require careful tuning of hyperparameters\",\n  \"url\": \"https://example.com/ml-guide\",\n  \"sourceApp\": \"Postman\",\n  \"context\": {\n    \"pageTitle\": \"Complete Guide to Machine Learning\",\n    \"description\": \"A comprehensive guide to ML fundamentals\",\n    \"domain\": \"example.com\",\n    \"siteType\": \"other\",\n    \"headings\": [\"Machine Learning Basics\", \"Model Training\"],\n    \"mainContent\": \"Machine learning is a subset of AI that focuses on building systems that learn from data. Key concepts include supervised learning, unsupervised learning, and reinforcement learning.\",\n    \"keywords\": [\"machine learning\", \"AI\", \"data science\"],\n    \"mainImage\": \"https://example.com/og-image.jpg\",\n    \"selectedText\": \"Machine learning models require careful tuning of hyperparameters for optimal performance. This includes learning rate, batch size, number of layers, and regularization parameters.\",\n    \"userContext\": \"Important concept for my ML project. Remember to experiment with different hyperparameters.\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/ingest",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "ingest"]
+            }
+          }
+        },
+        {
+          "name": "Ingest Bookmark",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"bookmark\",\n  \"text\": \"GitHub - Awesome React Resources\",\n  \"url\": \"https://github.com/awesome/react-resources\",\n  \"sourceApp\": \"Postman\",\n  \"context\": {\n    \"pageTitle\": \"awesome/react-resources: A curated list of React resources\",\n    \"description\": \"A curated list of awesome React libraries, tools, and resources\",\n    \"domain\": \"github.com\",\n    \"siteType\": \"other\",\n    \"headings\": [\"Awesome React Resources\", \"Libraries\", \"Tools\", \"Tutorials\"],\n    \"mainContent\": \"This is a carefully curated list of React libraries, tools, and learning resources. It includes everything from state management to testing frameworks.\",\n    \"keywords\": [\"react\", \"javascript\", \"library\", \"resources\"],\n    \"mainImage\": \"https://opengraph.githubassets.com/abc123\",\n    \"userContext\": \"Comprehensive list of React resources. Bookmark for future reference.\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/ingest",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "ingest"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Search & Synapses",
+      "item": [
+        {
+          "name": "Get All Synapses",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/synapses?page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "synapses"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Videos Only",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/synapses?type=video",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "synapses"],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "video"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get YouTube Content",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/synapses?domain=youtube.com",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "synapses"],
+              "query": [
+                {
+                  "key": "domain",
+                  "value": "youtube.com"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Semantic Search",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"Chrome extension tutorials\",\n  \"limit\": 10\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/synapses",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "synapses"]
+            }
+          }
+        },
+        {
+          "name": "Get Synapse by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/synapses/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "synapses", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "YOUR_SYNAPSE_ID_HERE"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Synapse",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/synapses/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "synapses", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "YOUR_SYNAPSE_ID_HERE"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "AI/RAG",
+      "item": [
+        {
+          "name": "Ask Question",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"What did I learn about Chrome extensions?\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/ask",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "ask"]
+            }
+          }
+        },
+        {
+          "name": "Get Statistics",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/ask/stats",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "ask", "stats"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
