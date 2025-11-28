@@ -1,4 +1,4 @@
-# 🧠 Synapse - Frontend Dashboard
+# Synapse - Frontend Dashboard
 
 **Your Second Brain - Built with Next.js 15**
 
@@ -6,9 +6,9 @@ A beautiful, AI-powered dashboard for capturing, searching, and exploring your d
 
 ---
 
-## ✨ Features
+## Features
 
-### 🎯 Core Features
+### Core Features
 
 - **Type-Specific Cards** - Unique designs for products, articles, videos, images, notes, and todos
 - **Semantic Search** - Vector search powered by Gemini embeddings (Cmd/Ctrl + K shortcut)
@@ -17,40 +17,40 @@ A beautiful, AI-powered dashboard for capturing, searching, and exploring your d
 - **Dark Mode** - Beautiful light/dark/auto theme switcher
 - **Extension Integration** - Seamless authentication flow with Chrome extension
 
-### 🛍️ Product Cards
+### Product Cards
 
 - Product image display
 - Price with currency formatting
 - "Buy Now" button with external link
 - Domain and timestamp
 
-### 📰 Article Cards
+### Article Cards
 
 - Preview image
 - Title and snippet
 - Author attribution
 - Domain and read time
 
-### 🎥 Video Cards
+### Video Cards
 
 - Thumbnail with play button
 - YouTube inline embeds
 - Platform detection (YouTube/Vimeo)
 - Video metadata
 
-### 🖼️ Image Cards
+### Image Cards
 
 - Full image display
 - OCR text preview
 - Gallery-style presentation
 
-### 📝 Note Cards
+### Note Cards
 
 - Text content with formatting
 - Hashtag support
 - Source app indicator
 
-### ✅ Todo Cards
+### Todo Cards
 
 - Checkbox list view
 - Item count
@@ -58,7 +58,7 @@ A beautiful, AI-powered dashboard for capturing, searching, and exploring your d
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 
@@ -90,7 +90,7 @@ The app will start at **http://localhost:3001**
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 Frontend/
@@ -136,7 +136,7 @@ Frontend/
 
 ---
 
-## 🎨 Design System
+## Design System
 
 ### Colors (CSS Variables)
 
@@ -154,12 +154,12 @@ Frontend/
 
 ### Type Colors
 
-- 📝 **Notes** - Yellow (`bg-yellow-100 text-yellow-800`)
-- 📰 **Articles** - Blue (`bg-blue-100 text-blue-800`)
-- 🛍️ **Products** - Green (`bg-green-100 text-green-800`)
-- 🎥 **Videos** - Red (`bg-red-100 text-red-800`)
-- 🖼️ **Images** - Purple (`bg-purple-100 text-purple-800`)
-- ✅ **Todos** - Indigo (`bg-indigo-100 text-indigo-800`)
+- **Notes** - Yellow (`bg-yellow-100 text-yellow-800`)
+- **Articles** - Blue (`bg-blue-100 text-blue-800`)
+- **Products** - Green (`bg-green-100 text-green-800`)
+- **Videos** - Red (`bg-red-100 text-red-800`)
+- **Images** - Purple (`bg-purple-100 text-purple-800`)
+- **Todos** - Indigo (`bg-indigo-100 text-indigo-800`)
 
 ### Icons
 
@@ -171,7 +171,7 @@ Using Lucide React for all icons:
 
 ---
 
-## 🔗 API Integration
+## API Integration
 
 ### Base URL
 
@@ -203,7 +203,7 @@ headers["Authorization"] = `Bearer ${token}`;
 
 ---
 
-## 📄 Pages
+## Pages
 
 ### Dashboard (`/dashboard`)
 
@@ -286,7 +286,7 @@ askMutation.mutate(question);
 
 ---
 
-## 🔐 Extension Integration
+## Extension Integration
 
 ### Authentication Flow
 
@@ -316,7 +316,7 @@ if (isExtensionRedirect) {
 
 ---
 
-## 🎯 Key Components
+## Key Components
 
 ### SynapseCard
 
@@ -356,7 +356,7 @@ Features:
 
 ---
 
-## 🛠️ Development
+## Development
 
 ### Commands
 
@@ -386,7 +386,7 @@ import { api } from "@/lib/api";
 
 ---
 
-## 🧪 Testing
+## Testing
 
 ### Manual Test Checklist
 
@@ -435,7 +435,7 @@ import { api } from "@/lib/api";
 
 ---
 
-## 🐛 Troubleshooting
+## Troubleshooting
 
 ### Port Already in Use
 
@@ -492,7 +492,7 @@ window.innerHeight + window.scrollY >=
 
 ---
 
-## 🚀 Deployment
+## Deployment
 
 ### Vercel (Recommended)
 
@@ -525,7 +525,7 @@ npm start      # Serves production build
 
 ---
 
-## 📚 Tech Stack
+## Tech Stack
 
 ### Core
 
@@ -554,7 +554,7 @@ npm start      # Serves production build
 
 ---
 
-## 📖 Learn More
+## Learn More
 
 - [Next.js Documentation](https://nextjs.org/docs)
 - [React Query Documentation](https://tanstack.com/query/latest)
@@ -563,10 +563,10 @@ npm start      # Serves production build
 
 ---
 
-## 📝 License
+## License
 
 MIT License - Built for The Vision Project
 
 ---
 
-**Built with ❤️ using Next.js 15**
+**Built with love using Next.js 15**

@@ -2,7 +2,7 @@
 
 Second brain application backend with semantic search, RAG, and AI-powered content ingestion.
 
-## 🚀 Tech Stack
+## Tech Stack
 
 - **Runtime**: Node.js + TypeScript
 - **Framework**: Express.js
@@ -12,13 +12,13 @@ Second brain application backend with semantic search, RAG, and AI-powered conte
 - **Authentication**: JWT
 - **Background Jobs**: node-cron
 
-## 📋 Prerequisites
+## Prerequisites
 
-- Node.js 18+ 
+- Node.js 18+
 - MongoDB Atlas account (free tier works)
 - Google Gemini API key
 
-## 🛠️ Setup Instructions
+## Setup Instructions
 
 ### 1. Clone and Install
 
@@ -99,11 +99,12 @@ npm start
 
 The server will start on `http://localhost:3000`
 
-## 📡 API Endpoints
+## API Endpoints
 
 ### Authentication
 
 - **POST** `/api/auth/register` - Register new user
+
   ```json
   {
     "email": "user@example.com",
@@ -113,6 +114,7 @@ The server will start on `http://localhost:3000`
   ```
 
 - **POST** `/api/auth/login` - Login
+
   ```json
   {
     "email": "user@example.com",
@@ -125,8 +127,9 @@ The server will start on `http://localhost:3000`
 ### Ingestion
 
 - **POST** `/api/ingest` - Ingest content (requires auth)
-  
+
   **For text/notes:**
+
   ```json
   {
     "content": "Your note content here",
@@ -134,16 +137,18 @@ The server will start on `http://localhost:3000`
     "type": "note"
   }
   ```
-  
+
   **For URLs:**
+
   ```json
   {
     "url": "https://example.com/article",
     "type": "article"
   }
   ```
-  
+
   **For images:**
+
   ```
   multipart/form-data with 'image' field
   ```
@@ -151,6 +156,7 @@ The server will start on `http://localhost:3000`
 ### Search & Retrieval
 
 - **POST** `/api/synapses` - Semantic search
+
   ```json
   {
     "query": "machine learning articles",
@@ -173,6 +179,7 @@ The server will start on `http://localhost:3000`
 ### RAG (Ask Questions)
 
 - **POST** `/api/ask` - Ask question using RAG
+
   ```json
   {
     "query": "What are my notes about machine learning?"
@@ -185,7 +192,7 @@ The server will start on `http://localhost:3000`
 
 - **GET** `/health` - Server health status
 
-## 🔑 Authentication
+## Authentication
 
 All endpoints except `/api/auth/register`, `/api/auth/login`, and `/health` require authentication.
 
@@ -195,7 +202,7 @@ Include the JWT token in the Authorization header:
 Authorization: Bearer <your_token>
 ```
 
-## 🏗️ Project Structure
+## Project Structure
 
 ```
 Backend/
@@ -228,9 +235,10 @@ Backend/
 └── .env.example
 ```
 
-## 🧪 Testing with cURL
+## Testing with cURL
 
 Register a user:
+
 ```bash
 curl -X POST http://localhost:3000/api/auth/register ^
   -H "Content-Type: application/json" ^
@@ -238,6 +246,7 @@ curl -X POST http://localhost:3000/api/auth/register ^
 ```
 
 Login:
+
 ```bash
 curl -X POST http://localhost:3000/api/auth/login ^
   -H "Content-Type: application/json" ^
@@ -245,6 +254,7 @@ curl -X POST http://localhost:3000/api/auth/login ^
 ```
 
 Ingest a note (replace TOKEN):
+
 ```bash
 curl -X POST http://localhost:3000/api/ingest ^
   -H "Content-Type: application/json" ^
@@ -253,6 +263,7 @@ curl -X POST http://localhost:3000/api/ingest ^
 ```
 
 Search:
+
 ```bash
 curl -X POST http://localhost:3000/api/synapses ^
   -H "Content-Type: application/json" ^
@@ -260,29 +271,29 @@ curl -X POST http://localhost:3000/api/synapses ^
   -d "{\"query\":\"AI notes\",\"limit\":5}"
 ```
 
-## 🔧 Features
+## Features
 
-- ✅ JWT authentication
-- ✅ Semantic search with MongoDB Vector Search
-- ✅ Image OCR with Gemini Vision
-- ✅ Automatic metadata extraction from URLs
-- ✅ RAG-based question answering
-- ✅ Background summarization jobs
-- ✅ Image compression and GridFS storage
-- ✅ Auto-classification of content types
-- ✅ Related synapses discovery
+- JWT authentication
+- Semantic search with MongoDB Vector Search
+- Image OCR with Gemini Vision
+- Automatic metadata extraction from URLs
+- RAG-based question answering
+- Background summarization jobs
+- Image compression and GridFS storage
+- Auto-classification of content types
+- Related synapses discovery
 
-## 📝 Environment Variables
+## Environment Variables
 
-| Variable | Description | Required |
-|----------|-------------|----------|
-| `MONGODB_URI` | MongoDB Atlas connection string | Yes |
-| `JWT_SECRET` | Secret for JWT token signing | Yes |
-| `GEMINI_API_KEY` | Google Gemini API key | Yes |
-| `PORT` | Server port (default: 3000) | No |
-| `NODE_ENV` | Environment (development/production) | No |
+| Variable         | Description                          | Required |
+| ---------------- | ------------------------------------ | -------- |
+| `MONGODB_URI`    | MongoDB Atlas connection string      | Yes      |
+| `JWT_SECRET`     | Secret for JWT token signing         | Yes      |
+| `GEMINI_API_KEY` | Google Gemini API key                | Yes      |
+| `PORT`           | Server port (default: 3000)          | No       |
+| `NODE_ENV`       | Environment (development/production) | No       |
 
-## 🚀 Deployment
+## Deployment
 
 For production deployment:
 
@@ -295,10 +306,10 @@ For production deployment:
    pm2 start dist/index.js --name synapse-api
    ```
 
-## 📄 License
+## License
 
 MIT
 
-## 🤝 Support
+## Support
 
 For issues or questions, create an issue in the repository.

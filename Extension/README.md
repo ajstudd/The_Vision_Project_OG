@@ -5,19 +5,19 @@
 
 Your second brain, now in your browser. Capture any idea, highlight, or image directly to your Synapse knowledge base.
 
-## ✨ Features
+## Features
 
-- **🎯 Quick Capture**: Save selected text with Alt+S keyboard shortcut
-- **📝 Inline Highlighting**: Floating "Save to Synapse" button appears when you select text
-- **📄 Page Capture**: Save entire articles with metadata extraction
-- **🖼️ Image Capture**: Right-click images to save them
-- **🔗 Link Capture**: Save links with automatic metadata
-- **📱 Beautiful Popup**: Quick note taking and page capture
-- **🔄 Offline Support**: Queues captures when backend is offline
-- **🔔 Notifications**: Visual feedback for successful captures
-- **⚡ Context Menu**: Right-click anywhere to access capture options
+- **Quick Capture**: Save selected text with Alt+S keyboard shortcut
+- **Inline Highlighting**: Floating "Save to Synapse" button appears when you select text
+- **Page Capture**: Save entire articles with metadata extraction
+- **Image Capture**: Right-click images to save them
+- **Link Capture**: Save links with automatic metadata
+- **Beautiful Popup**: Quick note taking and page capture
+- **Offline Support**: Queues captures when backend is offline
+- **Notifications**: Visual feedback for successful captures
+- **Context Menu**: Right-click anywhere to access capture options
 
-## 🚀 Installation
+## Installation
 
 ### Prerequisites
 
@@ -67,7 +67,7 @@ Place your icon files in the `assets/` folder:
 
 See `assets/README.md` for icon design guidelines.
 
-## 🔐 Authentication
+## Authentication
 
 ### First Time Setup
 
@@ -78,7 +78,7 @@ See `assets/README.md` for icon design guidelines.
 
 The extension stores your JWT token locally and uses it for all API calls.
 
-## 🎮 Usage
+## Usage
 
 ### Quick Note (Popup)
 
@@ -124,7 +124,7 @@ The extension stores your JWT token locally and uses it for all API calls.
 
 - Right-click any image → "Save Image to Synapse"
 
-## 🔌 Backend Integration
+## Backend Integration
 
 The extension connects to your local Synapse backend:
 
@@ -156,7 +156,7 @@ Includes JWT token in Authorization header:
 Authorization: Bearer <your_token>
 ```
 
-## 🌐 Offline Mode
+## Offline Mode
 
 When the backend is unavailable:
 
@@ -165,7 +165,7 @@ When the backend is unavailable:
 - Auto-retries every 10 minutes
 - Manual retry with "Sync" button in popup
 
-## ⚙️ Configuration
+## Configuration
 
 Extension settings are stored in Chrome's local storage:
 
@@ -184,7 +184,7 @@ To change backend URL (for custom deployments), modify:
 export const BACKEND_URL = "http://localhost:5000";
 ```
 
-## 🏗️ Project Structure
+## Project Structure
 
 ```
 Extension/
@@ -247,7 +247,7 @@ npm run build
 - Right-click extension icon → Inspect popup
 - Opens DevTools for popup
 
-## 🚀 Publishing (Future)
+## Publishing (Future)
 
 To publish to Chrome Web Store:
 
@@ -256,7 +256,7 @@ To publish to Chrome Web Store:
 3. Upload to Chrome Web Store
 4. Submit for review
 
-## 🔧 Tech Stack
+## Tech Stack
 
 - **Framework**: React 18 + TypeScript
 - **Build Tool**: Vite
@@ -264,7 +264,7 @@ To publish to Chrome Web Store:
 - **Icons**: Lucide React
 - **Manifest**: V3 (Service Worker)
 
-## 📝 Roadmap
+## Roadmap
 
 Current: **Phase 3 - Advanced Capture**
 
@@ -277,7 +277,7 @@ Current: **Phase 3 - Advanced Capture**
 - [ ] Phase 7: Screenshot capture
 - [ ] Phase 8: Settings page
 
-## 🐛 Troubleshooting
+## Troubleshooting
 
 **Extension not loading?**
 
@@ -303,7 +303,7 @@ Current: **Phase 3 - Advanced Capture**
 - Check content script is injected (DevTools → Elements)
 - Reload the page
 
-## 🤝 Integration with Synapse
+## Integration with Synapse
 
 This extension is part of the **Project Synapse** ecosystem:
 
@@ -314,10 +314,10 @@ This extension is part of the **Project Synapse** ecosystem:
 
 All components share the same authentication and data layer.
 
-## 📄 License
+## License
 
 MIT
 
 ---
 
-**Built with ❤️ for capturing knowledge effortlessly**
+**Built with love for capturing knowledge effortlessly**
